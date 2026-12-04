@@ -48,12 +48,12 @@ module.exports = {
         },
       },
       qnt_atual: {
-        type: Sequelize.INTEGER.UNSIGNED,
+        type: Sequelize.INTEGER,
         allowNull: false,
         defaultValue: 0,
       },
       estoque_minimo: {
-        type: Sequelize.INTEGER.UNSIGNED,
+        type: Sequelize.INTEGER,
         allowNull: false,
       },
       ativo: {
@@ -62,9 +62,20 @@ module.exports = {
         defaultValue: true,
       },
     });
+
+    // Postgres não tem inteiro sem sinal: garante quantidades não negativas via CHECK.
+    for (const field of ['qnt_atual', 'estoque_minimo']) {
+      await queryInterface.addConstraint('produtos', {
+        fields: [field],
+        type: 'check',
+        where: { [field]: { [Sequelize.Op.gte]: 0 } },
+        name: `produtos_${field}_nao_negativo`,
+      });
+    }
   },
 
   async down(queryInterface) {
     await queryInterface.dropTable('produtos');
+    await queryInterface.sequelize.query('DROP TYPE IF EXISTS "enum_produtos_unidade";');
   },
 };

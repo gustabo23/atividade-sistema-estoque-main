@@ -43,7 +43,7 @@ Movimentacao.init(
       allowNull: false,
     },
     quantidade: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       allowNull: false,
     },
     motivo: {

@@ -65,12 +65,12 @@ Produto.init(
       allowNull: false,
     },
     qntAtual: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       allowNull: false,
       defaultValue: 0,
     },
     estoqueMinimo: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.INTEGER,
       allowNull: false,
     },
     ativo: {

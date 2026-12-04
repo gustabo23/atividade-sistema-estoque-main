@@ -25,7 +25,7 @@ module.exports = {
         allowNull: false,
       },
       quantidade: {
-        type: Sequelize.INTEGER.UNSIGNED,
+        type: Sequelize.INTEGER,
         allowNull: false,
       },
       motivo: {
@@ -38,9 +38,17 @@ module.exports = {
         defaultValue: Sequelize.fn('NOW'),
       },
     });
+
+    await queryInterface.addConstraint('movimentacao', {
+      fields: ['quantidade'],
+      type: 'check',
+      where: { quantidade: { [Sequelize.Op.gte]: 0 } },
+      name: 'movimentacao_quantidade_nao_negativa',
+    });
   },
 
   async down(queryInterface) {
     await queryInterface.dropTable('movimentacao');
+    await queryInterface.sequelize.query('DROP TYPE IF EXISTS "enum_movimentacao_tipo";');
   },
 };

@@ -9,6 +9,10 @@ module.exports = {
       { id: 3, nome: 'Informática', descricao: 'Periféricos e acessórios de informática' },
       { id: 4, nome: 'Alimentos', descricao: 'Itens de copa e cozinha' },
     ]);
+    // Os ids são explícitos: reposiciona a sequence do Postgres para o próximo INSERT não colidir.
+    await queryInterface.sequelize.query(
+      "SELECT setval(pg_get_serial_sequence('categorias', 'id'), (SELECT MAX(id) FROM categorias))",
+    );
   },
 
   async down(queryInterface) {

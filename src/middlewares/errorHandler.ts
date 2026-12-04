@@ -17,7 +17,8 @@ const getBodyParserError = (err: unknown): ErrorResponse | undefined => {
   return bodyParserErrors.get(String(err.type));
 };
 
-const LOCK_ERRORS = new Set(['ER_LOCK_DEADLOCK', 'ER_LOCK_WAIT_TIMEOUT']);
+// Postgres: 40P01 = deadlock_detected, 55P03 = lock_not_available.
+const LOCK_ERRORS = new Set(['40P01', '55P03']);
 const isLockError = (err: unknown): boolean =>
   err instanceof DatabaseError && LOCK_ERRORS.has(String((err.parent as { code?: unknown }).code));
 

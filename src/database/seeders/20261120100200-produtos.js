@@ -119,6 +119,10 @@ module.exports = {
         ativo: false,
       },
     ]);
+    // Os ids são explícitos: reposiciona a sequence do Postgres para o próximo INSERT não colidir.
+    await queryInterface.sequelize.query(
+      "SELECT setval(pg_get_serial_sequence('produtos', 'id'), (SELECT MAX(id) FROM produtos))",
+    );
   },
 
   async down(queryInterface) {

@@ -8,7 +8,8 @@ const config: Options = {
   database: env.db.name,
   host: env.db.host,
   port: env.db.port,
-  dialect: 'mysql',
+  dialect: 'postgres',
+  ...(env.db.ssl && { dialectOptions: { ssl: { require: true, rejectUnauthorized: false } } }),
   define: { underscored: true },
 };
 
